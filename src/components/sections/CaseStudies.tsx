@@ -271,8 +271,7 @@ function CaseStudyPanel({ study, dark }: { study: CaseStudy; dark: boolean }) {
 
 export function CaseStudies() {
   const [category, setCategory] = useState<'All' | CaseCategory>('All')
-  const initialId = caseIdFromHash() ?? 'visa-plus'
-  const [openId, setOpenId] = useState<string | null>(initialId)
+  const [openId, setOpenId] = useState<string | null>(caseIdFromHash())
   const headerRefs = useRef<Array<HTMLButtonElement | null>>([])
   const reduceMotion = useReducedMotion()
 
@@ -304,20 +303,15 @@ export function CaseStudies() {
     <section
       id="case-studies"
       aria-labelledby="case-studies-heading"
-      className="py-20 sm:py-24 lg:py-32"
+      className="py-20 sm:py-24 lg:py-28"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-12 xl:px-14 2xl:px-20">
         <SectionHeading
-          index="04"
-          eyebrow="Case Studies"
+          index="03"
+          eyebrow="Selected Projects"
           id="case-studies-heading"
-          title={
-            <>
-              Delivery evidence, from regulated payments to{' '}
-              <em className="text-teal-700 italic">applied machine learning.</em>
-            </>
-          }
-          description="Filter by discipline and expand any case study to explore the overview, technical approach, sanitized artifacts and verified outcomes."
+          title="Open the work. Inspect the thinking."
+          description="Four projects across payments, product delivery and applied machine learning. Each opens into concise evidence, artifacts and outcomes."
         />
 
         <div className="mt-10 flex flex-wrap items-center gap-2 lg:mt-12" role="group" aria-label="Filter case studies by category">
@@ -421,8 +415,8 @@ export function CaseStudies() {
                           {study.context}
                         </span>
                         {!isOpen ? (
-                          <span className={`mt-2.5 block max-w-3xl text-sm leading-relaxed ${dark && isOpen ? 'text-ink-300' : 'text-slate-600'}`}>
-                            {study.problem}
+                          <span className="mt-2.5 block max-w-3xl font-mono text-[10px] text-slate-600 lg:hidden">
+                            {study.outcomeBadge}
                           </span>
                         ) : null}
                       </span>

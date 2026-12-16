@@ -46,34 +46,34 @@
 }
 
 @theme {
-  --color-ink-950: #0a1020;
-  --color-ink-900: #101a2e;
-  --color-ink-850: #152136;
-  --color-ink-800: #1e2d47;
-  --color-ink-700: #31435f;
-  --color-ink-400: #94a3b8;
-  --color-ink-300: #b6c2d4;
-  --color-ink-200: #d5dde9;
+  --color-ink-950: #111210;
+  --color-ink-900: #191a17;
+  --color-ink-850: #23241f;
+  --color-ink-800: #34362f;
+  --color-ink-700: #686b60;
+  --color-ink-400: #a2a59a;
+  --color-ink-300: #c5c8bc;
+  --color-ink-200: #e2e4da;
 
-  --color-paper-50: #faf9f6;
-  --color-paper-100: #f3f1eb;
-  --color-paper-200: #e5e2d9;
-  --color-paper-300: #d4d0c5;
+  --color-paper-50: #f7f6f1;
+  --color-paper-100: #efeee7;
+  --color-paper-200: #e4e2d9;
+  --color-paper-300: #d3d1c7;
 
-  --color-slate-900: #111827;
-  --color-slate-800: #1f2937;
-  --color-slate-700: #334155;
-  --color-slate-600: #475569;
+  --color-slate-900: #171814;
+  --color-slate-800: #2c2e28;
+  --color-slate-700: #484b42;
+  --color-slate-600: #676b60;
 
-  --color-teal-200: #99f6e4;
-  --color-teal-300: #5eead4;
-  --color-teal-400: #2dd4bf;
-  --color-teal-500: #14b8a6;
-  --color-teal-600: #0d9488;
-  --color-teal-700: #0f766e;
-  --color-teal-800: #115e59;
+  --color-teal-200: #e4e6dc;
+  --color-teal-300: #d4d7ca;
+  --color-teal-400: #b7bcaa;
+  --color-teal-500: #8f9682;
+  --color-teal-600: #606753;
+  --color-teal-700: #454b3b;
+  --color-teal-800: #34392d;
 
-  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-display: "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
 
@@ -115,7 +115,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 8.75rem;
+    scroll-padding-top: 5rem;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -154,6 +154,24 @@
     text-wrap: pretty;
   }
 
+  summary {
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  details[open] summary svg {
+    transform: rotate(45deg);
+  }
+
+  @media (min-width: 1280px) {
+    html {
+      scroll-padding-top: 0;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
@@ -173,6 +191,15 @@
   .font-display {
     font-family: var(--font-display);
     font-optical-sizing: auto;
+  }
+
+  .hero-grid {
+    background-image:
+      linear-gradient(to right, rgba(226, 228, 218, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(226, 228, 218, 0.045) 1px, transparent 1px);
+    background-size: 88px 88px;
+    mask-image: linear-gradient(to bottom, black 35%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 35%, transparent 100%);
   }
 
   .grid-dark {
