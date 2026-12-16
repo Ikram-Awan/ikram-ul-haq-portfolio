@@ -8,7 +8,7 @@ import { SectionHeading } from '../ui/SectionHeading'
 
 export function WorkingWithEngineering() {
   const [activeId, setActiveId] = useState(engineeringStages[0].id)
-  const [openMobileId, setOpenMobileId] = useState<string | null>(engineeringStages[0].id)
+  const [openMobileId, setOpenMobileId] = useState<string | null>(null)
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
   const reduceMotion = useReducedMotion()
 
@@ -40,21 +40,16 @@ export function WorkingWithEngineering() {
     <section
       id="engineering"
       aria-labelledby="engineering-heading"
-      className="on-dark grid-dark relative overflow-hidden border-y border-white/10 bg-ink-950 py-20 text-white sm:py-24 lg:py-32"
+      className="on-dark grid-dark relative overflow-hidden border-y border-white/10 bg-ink-950 py-20 text-white sm:py-24 lg:py-28"
     >
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+      <div className="relative mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-12 xl:px-14 2xl:px-20">
         <SectionHeading
-          index="02"
-          eyebrow="Working with Engineering"
+          index="03+"
+          eyebrow="Engineering Collaboration"
           id="engineering-heading"
           tone="dark"
-          title={
-            <>
-              Translating business intent into technical clarity,{' '}
-              <em className="text-teal-300 italic">testable behaviour</em> and coordinated delivery.
-            </>
-          }
-          description="Explore five practical collaboration points — from API dependencies and system behaviour to QA alignment and release readiness."
+          title="See how requirements become working behaviour."
+          description="Choose a delivery moment to inspect a simplified artifact—from API dependencies to release readiness."
         />
 
         <div className="mt-12 hidden gap-10 lg:mt-16 lg:grid lg:grid-cols-12">
@@ -141,10 +136,10 @@ export function WorkingWithEngineering() {
                     <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-200">
                       {activeStage.summary}
                     </p>
-                    <p className="mt-3 max-w-2xl border-l-2 border-teal-400/70 pl-3.5 text-sm leading-relaxed text-ink-300">
-                      <strong className="font-semibold text-teal-200">My contribution:</strong>{' '}
-                      {activeStage.contribution}
-                    </p>
+                    <details className="mt-3 max-w-2xl border-l border-white/20 pl-3.5 text-sm leading-relaxed text-ink-300">
+                      <summary className="cursor-pointer font-semibold text-white">My contribution</summary>
+                      <p className="mt-2">{activeStage.contribution}</p>
+                    </details>
                   </div>
                   <EngineeringArtifact
                     artifact={activeStage.artifact}
@@ -194,10 +189,10 @@ export function WorkingWithEngineering() {
                     >
                       <div className="pb-6">
                         <p className="text-sm leading-relaxed text-ink-200">{stage.summary}</p>
-                        <p className="mt-3 border-l-2 border-teal-400/70 pl-3.5 text-sm leading-relaxed text-ink-300">
-                          <strong className="font-semibold text-teal-200">My contribution:</strong>{' '}
-                          {stage.contribution}
-                        </p>
+                        <details className="mt-3 border-l border-white/20 pl-3.5 text-sm leading-relaxed text-ink-300">
+                          <summary className="cursor-pointer font-semibold text-white">My contribution</summary>
+                          <p className="mt-2">{stage.contribution}</p>
+                        </details>
                         <div className="mt-5">
                           <EngineeringArtifact
                             artifact={stage.artifact}
