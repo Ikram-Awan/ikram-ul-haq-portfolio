@@ -12,7 +12,7 @@ export function Education() {
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <SectionHeading
-          index="05"
+          index="07"
           eyebrow="Education & Development"
           id="education-heading"
           title={

@@ -5,7 +5,7 @@ import { journeyStages } from '../../data/portfolio'
 import { useJourneyProgress } from '../../hooks/useJourneyProgress'
 
 export function JourneyBar() {
-  const { activeIndex, progressBarRef } = useJourneyProgress()
+  const { activeIndex, visitedStages, progressBarRef } = useJourneyProgress()
   const [mobileOpen, setMobileOpen] = useState(false)
   const reduceMotion = useReducedMotion()
   const desktopListRef = useRef<HTMLOListElement>(null)
@@ -79,7 +79,7 @@ export function JourneyBar() {
           >
             {journeyStages.map((stage, index) => {
               const isActive = index === activeIndex
-              const isComplete = index < activeIndex
+              const isComplete = visitedStages.has(index) && !isActive
               return (
                 <li key={stage.id} className="flex flex-1 items-center last:flex-none">
                   <a
@@ -125,7 +125,7 @@ export function JourneyBar() {
                     >
                       <span
                         className={`block h-full origin-left bg-teal-400 transition-transform duration-500 motion-reduce:transition-none ${
-                          isComplete ? 'scale-x-100' : 'scale-x-0'
+                          visitedStages.has(index) && visitedStages.has(index + 1) ? 'scale-x-100' : 'scale-x-0'
                         }`}
                       />
                     </span>

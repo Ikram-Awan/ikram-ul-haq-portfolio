@@ -1,8 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
-import { journeyStages } from '../data/portfolio'
+
+const SECTION_STAGE_ORDER: Array<{ sectionId: string; stageIndex: number }> = [
+  { sectionId: 'top', stageIndex: 0 },
+  { sectionId: 'about', stageIndex: 1 },
+  { sectionId: 'engineering', stageIndex: 2 },
+  { sectionId: 'experience', stageIndex: 3 },
+  { sectionId: 'case-studies', stageIndex: 4 },
+  { sectionId: 'writing', stageIndex: 6 },
+  { sectionId: 'outcomes', stageIndex: 5 },
+  { sectionId: 'journey-recap', stageIndex: 6 },
+]
 
 export function useJourneyProgress() {
   const [activeIndex, setActiveIndex] = useState(0)
+  const [visitedStages, setVisitedStages] = useState<ReadonlySet<number>>(() => new Set([0]))
   const progressBarRef = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
@@ -20,13 +31,20 @@ export function useJourneyProgress() {
 
       const threshold = window.innerHeight * 0.42
       let nextIndex = 0
-      for (let i = 0; i < journeyStages.length; i++) {
-        const el = document.getElementById(journeyStages[i].target)
+      for (const { sectionId, stageIndex } of SECTION_STAGE_ORDER) {
+        const el = document.getElementById(sectionId)
         if (el && el.getBoundingClientRect().top <= threshold) {
-          nextIndex = i
+          nextIndex = stageIndex
         }
       }
+
       setActiveIndex((current) => (current === nextIndex ? current : nextIndex))
+      setVisitedStages((current) => {
+        if (current.has(nextIndex)) return current
+        const next = new Set(current)
+        next.add(nextIndex)
+        return next
+      })
     }
 
     const schedule = () => {
@@ -44,5 +62,5 @@ export function useJourneyProgress() {
     }
   }, [])
 
-  return { activeIndex, progressBarRef }
+  return { activeIndex, visitedStages, progressBarRef }
 }

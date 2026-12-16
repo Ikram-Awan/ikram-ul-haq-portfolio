@@ -11,7 +11,8 @@ This project is an original design and implementation built from scratch. No sou
 The visual identity pairs an editorial “delivery ledger” aesthetic with a dark navy product-constellation hero, a dark technical engineering band and warm off-white content sections:
 
 - **Hero visual:** an original abstract 3D model built from Three.js primitives (an icosahedral product/data core connected to five orbiting delivery nodes: Discovery, Requirements, Design, Engineering and Outcomes). As the visitor begins scrolling, the separated orbits converge into a single aligned delivery plane; a hand-built SVG fallback renders while WebGL loads or if it is unavailable.
-- **Signature journey system:** a slim 7-stage progress pathway (*Discover → Define → Align → Build → Validate → Release → Learn*) below the navbar on tablet/desktop and a compact stepper with a jump menu on mobile.
+- **Signature journey system:** a slim 7-stage progress pathway (*Discover → Define → Align → Build → Validate → Release → Learn*) below the navbar on tablet/desktop and a compact stepper with a jump menu on mobile. The *Learn* stage links to Writing & Analysis.
+- **Writing & Analysis:** curated essays from Substack and Medium with topic and platform filters, cross-post links and original typographic cards (no external images or layout shift).
 - **Working with Engineering:** an interactive five-stage explorer pairing collaboration explanations with original SVG/DOM artifacts (dependency map, behaviour specification, Given/When/Then scenarios, validation checklist and release-readiness loop).
 - **Technical case studies:** category filters and a four-tab structure (*Overview → Technical Approach → Artifacts → Outcomes*), including a six-stage sanitized Visa+ delivery flow and an applied-ML methodology explorer with an accessible SVG model-comparison chart and data-table alternative.
 - **Typography:** self-hosted Fraunces (editorial display), Inter (UI and body) and IBM Plex Mono (labels, indices, technical metadata and metrics).
@@ -82,10 +83,12 @@ src/
     journey/               7-stage sticky journey bar (desktop pathway + mobile stepper)
     layout/                Sticky navbar (with mobile menu) and footer
     sections/              Impact, About, WorkingWithEngineering, Experience,
-                           CaseStudies, Skills, Education, OutcomesAndRecap, Contact
+                           CaseStudies, Writing, Skills, Education,
+                           OutcomesAndRecap, Contact
     ui/                    Reveal animation, SectionHeading, ExternalLink, BrandIcons
   data/
-    portfolio.ts           Single source of truth for all portfolio content
+    portfolio.ts           Single source of truth for portfolio content
+    writing.ts             Curated publication profiles and verified articles
   hooks/
     useActiveSection.ts    IntersectionObserver-based navigation highlighting
     useJourneyProgress.ts  Scroll-linked journey stage and progress tracking
@@ -107,6 +110,36 @@ Almost all text, links, metrics, roles, case studies, skills and education entri
 - **Case studies:** edit `caseStudies` (Overview, Technical Approach, Artifacts and Outcomes data). Deep links such as `#case-bnpl-predictor` open the matching case study automatically. Model-comparison figures come from the public BNPL dissertation repository README.
 - **Skills / Education / Certifications:** edit `skillGroups`, `education` and `professionalDevelopment`.
 - **SEO and social metadata:** update `<title>`, `<meta name="description">` and Open Graph tags in `index.html`. After deploying to a custom domain or Vercel URL, set absolute `og:url` and `og:image` URLs in `index.html` so all social crawlers resolve the preview image reliably.
+
+### Updating Writing & Analysis
+
+Articles and publication profiles live in **`src/data/writing.ts`** as a curated TypeScript collection. The site never scrapes feeds in the browser and never renders fabricated fallback articles.
+
+To add a newly published article:
+
+1. Open the article on Substack or Medium and copy its exact title, canonical URL and publication date.
+2. Add a new object to `writingArticles` in `src/data/writing.ts`:
+
+   ```ts
+   {
+     id: 'unique-url-safe-id',
+     title: 'Exact article title',
+     platform: 'Substack', // or 'Medium'
+     url: 'https://ikramawan.substack.com/p/your-article-slug',
+     publishedAt: '2026-12-16', // ISO YYYY-MM-DD for <time dateTime>
+     dateLabel: '16 Dec 2026',  // human-readable label
+     category: 'Technology & FinTech', // 'Technology & FinTech' | 'AI & Data' | 'Geopolitics'
+     summary: 'One or two factual sentences based on the actual article content.',
+     tags: ['Digital Payments', 'FinTech'],
+     // Optional when the same essay is cross-posted on the other platform:
+     // alsoOn: { platform: 'Medium', url: 'https://medium.com/@ikramulhaqse/...' },
+   }
+   ```
+
+3. Keep cross-posted essays as a single entry using `alsoOn` so the index never shows duplicates.
+4. If you change publication handles or profile URLs, update `publicationProfiles` in the same file.
+
+To refresh the curated list from the public feeds at authoring time, you can inspect `https://ikramawan.substack.com/feed` and `https://medium.com/feed/@ikramulhaqse`, verify each article manually, and add it using the steps above.
 
 ### Adding a CV Download Button (Optional)
 

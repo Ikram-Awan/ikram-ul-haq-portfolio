@@ -51,7 +51,7 @@ export function OutcomesAndRecap() {
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           <SectionHeading
-            index="07"
+            index="08"
             eyebrow="Outcomes & Evidence"
             id="outcomes-heading"
             title={
@@ -88,7 +88,7 @@ export function OutcomesAndRecap() {
       >
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           <SectionHeading
-            index="08"
+            index="09"
             eyebrow="Journey Recap"
             id="journey-recap-heading"
             tone="dark"

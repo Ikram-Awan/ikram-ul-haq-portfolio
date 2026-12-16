@@ -11,6 +11,7 @@ import { Impact } from './components/sections/Impact'
 import { OutcomesAndRecap } from './components/sections/OutcomesAndRecap'
 import { Skills } from './components/sections/Skills'
 import { WorkingWithEngineering } from './components/sections/WorkingWithEngineering'
+import { Writing } from './components/sections/Writing'
 
 export default function App() {
   return (
@@ -30,6 +31,7 @@ export default function App() {
         <WorkingWithEngineering />
         <Experience />
         <CaseStudies />
+        <Writing />
         <Skills />
         <Education />
         <OutcomesAndRecap />

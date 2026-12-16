@@ -22,7 +22,7 @@ export function Contact() {
           <div className="lg:col-span-7">
             <Reveal>
               <p className="flex items-center gap-3 font-mono text-xs font-medium tracking-[0.16em] text-teal-300 uppercase">
-                <span className="tabular">09</span>
+                <span className="tabular">10</span>
                 <span aria-hidden="true" className="h-px w-8 bg-teal-300/50" />
                 <span>Contact</span>
               </p>

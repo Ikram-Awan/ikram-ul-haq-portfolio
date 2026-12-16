@@ -73,7 +73,24 @@ export function Navbar() {
     }
   }, [menuOpen])
 
-  const closeMenu = () => setMenuOpen(false)
+  const closeMenu = () => {
+    document.body.style.overflow = ''
+    setMenuOpen(false)
+  }
+
+  const onMobileNavClick = (event: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
+    event.preventDefault()
+    document.body.style.overflow = ''
+    setMenuOpen(false)
+    window.setTimeout(() => {
+      const target = document.getElementById(targetId)
+      if (!target) return
+      const headerOffset = Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 140
+      const top = targetId === 'top' ? 0 : target.getBoundingClientRect().top + window.scrollY - headerOffset
+      window.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' })
+      window.history.pushState(null, '', `#${targetId}`)
+    }, 80)
+  }
 
   return (
     <header
@@ -89,7 +106,10 @@ export function Navbar() {
       >
         <a
           href="#top"
-          onClick={closeMenu}
+          onClick={(event) => {
+            if (menuOpen) onMobileNavClick(event, 'top')
+            else closeMenu()
+          }}
           className="group inline-flex items-baseline gap-2 text-white"
           aria-label="Ikram Ul Haq — back to top"
         >
@@ -101,7 +121,7 @@ export function Navbar() {
           </span>
         </a>
 
-        <ul className="hidden items-center gap-5 xl:flex 2xl:gap-7">
+        <ul className="hidden items-center gap-4 xl:flex 2xl:gap-6">
           {navLinks.map((link) => {
             const isActive = activeSection === link.id
             return (
@@ -137,7 +157,7 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-4">
-          <div className="hidden items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.03] px-3.5 py-1.5 whitespace-nowrap xl:flex">
+          <div className="hidden items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.03] px-3.5 py-1.5 whitespace-nowrap 2xl:flex">
             <span className="relative flex size-2">
               <span
                 aria-hidden="true"
@@ -191,7 +211,7 @@ export function Navbar() {
                     <li key={link.id}>
                       <a
                         href={`#${link.id}`}
-                        onClick={closeMenu}
+                        onClick={(event) => onMobileNavClick(event, link.id)}
                         aria-current={isActive ? 'true' : undefined}
                         className={`flex items-baseline gap-4 py-4 text-xl font-medium transition-colors ${
                           isActive ? 'text-teal-300' : 'text-white hover:text-teal-200'

@@ -26,9 +26,10 @@ export const navLinks = [
   { id: 'engineering', label: 'Engineering', index: '02' },
   { id: 'experience', label: 'Experience', index: '03' },
   { id: 'case-studies', label: 'Case Studies', index: '04' },
-  { id: 'skills', label: 'Skills', index: '05' },
-  { id: 'education', label: 'Education', index: '06' },
-  { id: 'contact', label: 'Contact', index: '07' },
+  { id: 'writing', label: 'Writing', index: '05' },
+  { id: 'skills', label: 'Skills', index: '06' },
+  { id: 'education', label: 'Education', index: '07' },
+  { id: 'contact', label: 'Contact', index: '08' },
 ] as const
 
 export type NavSectionId = (typeof navLinks)[number]['id']
@@ -79,9 +80,9 @@ export const journeyStages = [
   {
     id: 'learn',
     label: 'Learn',
-    target: 'journey-recap',
+    target: 'writing',
     index: '07',
-    summary: 'Use post-launch evidence, data and retrospectives to shape the next iteration.',
+    summary: 'Deepen product thinking through research, published analysis and reflection.',
   },
 ] as const
 
