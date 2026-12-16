@@ -11,7 +11,7 @@ export function Skills() {
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <SectionHeading
-          index="04"
+          index="05"
           eyebrow="Skills & Capabilities"
           id="skills-heading"
           title={

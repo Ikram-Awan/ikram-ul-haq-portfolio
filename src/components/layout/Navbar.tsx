@@ -58,7 +58,7 @@ export function Navbar() {
       }
     }
 
-    const mediaQuery = window.matchMedia('(min-width: 1024px)')
+    const mediaQuery = window.matchMedia('(min-width: 1280px)')
     const onResize = () => {
       if (mediaQuery.matches) setMenuOpen(false)
     }
@@ -101,7 +101,7 @@ export function Navbar() {
           </span>
         </a>
 
-        <ul className="hidden items-center gap-5 lg:flex xl:gap-7 2xl:gap-8">
+        <ul className="hidden items-center gap-5 xl:flex 2xl:gap-7">
           {navLinks.map((link) => {
             const isActive = activeSection === link.id
             return (
@@ -152,7 +152,7 @@ export function Navbar() {
 
           <a
             href="#contact"
-            className="hidden items-center gap-1.5 rounded-full bg-teal-300 px-4.5 py-2 text-sm font-semibold whitespace-nowrap text-ink-950 transition-colors hover:bg-teal-200 lg:inline-flex"
+            className="hidden min-h-11 items-center gap-1.5 rounded-full bg-teal-300 px-4.5 py-2 text-sm font-semibold whitespace-nowrap text-ink-950 transition-colors hover:bg-teal-200 xl:inline-flex"
           >
             Get in touch
             <ArrowUpRight aria-hidden="true" className="size-4" />
@@ -165,7 +165,7 @@ export function Navbar() {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex size-10 items-center justify-center rounded-md border border-white/15 text-white transition-colors hover:bg-white/5 lg:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-md border border-white/15 text-white transition-colors hover:bg-white/5 xl:hidden"
           >
             {menuOpen ? <X aria-hidden="true" className="size-5" /> : <Menu aria-hidden="true" className="size-5" />}
           </button>
@@ -181,7 +181,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
             transition={{ duration: reduceMotion ? 0.01 : 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden border-t border-white/10 bg-ink-950 lg:hidden"
+            className="overflow-hidden border-t border-white/10 bg-ink-950 xl:hidden"
           >
             <div className="h-[calc(100svh-4.5rem)] overflow-y-auto px-5 py-6 sm:px-8">
               <ul className="divide-y divide-white/8">

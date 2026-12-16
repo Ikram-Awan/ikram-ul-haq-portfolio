@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useState, type ErrorInfo, type ReactNode } from 'react'
+import { Component, lazy, Suspense, useState, type ErrorInfo, type ReactNode, type RefObject } from 'react'
 import { useWebGLSupport } from '../../hooks/useWebGLSupport'
 import { HeroVisualFallback } from './HeroVisualFallback'
 
@@ -32,7 +32,11 @@ class SceneErrorBoundary extends Component<SceneErrorBoundaryProps, SceneErrorBo
   }
 }
 
-export function HeroVisual() {
+interface HeroVisualProps {
+  convergenceRef: RefObject<number>
+}
+
+export function HeroVisual({ convergenceRef }: HeroVisualProps) {
   const webglSupported = useWebGLSupport()
   const [contextLost, setContextLost] = useState(false)
 
@@ -41,23 +45,22 @@ export function HeroVisual() {
   }
 
   if (webglSupported === null) {
-    return (
-      <div className="relative flex aspect-square w-full max-w-105 items-center justify-center lg:max-w-none">
-        <HeroVisualFallback />
-      </div>
-    )
+    return <HeroVisualFallback />
   }
 
   return (
     <div
       className="relative aspect-square w-full max-w-105 lg:max-w-none"
       role="img"
-      aria-label="Interactive 3D model of a central product core connected to discovery, requirements, design, engineering and outcomes"
+      aria-label="Interactive 3D model of separated discovery, requirements, design, engineering and outcomes nodes converging around a central product core as you scroll"
     >
       <div aria-hidden="true" className="size-full">
         <SceneErrorBoundary fallback={<HeroVisualFallback />}>
           <Suspense fallback={<HeroVisualFallback />}>
-            <ProductCoreScene onContextLost={() => setContextLost(true)} />
+            <ProductCoreScene
+              convergenceRef={convergenceRef}
+              onContextLost={() => setContextLost(true)}
+            />
           </Suspense>
         </SceneErrorBoundary>
       </div>

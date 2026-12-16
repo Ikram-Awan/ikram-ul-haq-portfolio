@@ -1,13 +1,16 @@
 import { Footer } from './components/layout/Footer'
 import { Navbar } from './components/layout/Navbar'
 import { Hero } from './components/hero/Hero'
+import { JourneyBar } from './components/journey/JourneyBar'
 import { About } from './components/sections/About'
 import { CaseStudies } from './components/sections/CaseStudies'
 import { Contact } from './components/sections/Contact'
 import { Education } from './components/sections/Education'
 import { Experience } from './components/sections/Experience'
 import { Impact } from './components/sections/Impact'
+import { OutcomesAndRecap } from './components/sections/OutcomesAndRecap'
 import { Skills } from './components/sections/Skills'
+import { WorkingWithEngineering } from './components/sections/WorkingWithEngineering'
 
 export default function App() {
   return (
@@ -19,14 +22,17 @@ export default function App() {
         Skip to main content
       </a>
       <Navbar />
+      <JourneyBar />
       <main id="main-content">
         <Hero />
         <Impact />
         <About />
+        <WorkingWithEngineering />
         <Experience />
         <CaseStudies />
         <Skills />
         <Education />
+        <OutcomesAndRecap />
         <Contact />
       </main>
       <Footer />

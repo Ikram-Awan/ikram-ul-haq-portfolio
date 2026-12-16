@@ -31,7 +31,7 @@ export function Experience() {
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <SectionHeading
-          index="02"
+          index="03"
           eyebrow="Professional Experience"
           id="experience-heading"
           title={
