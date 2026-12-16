@@ -17,8 +17,8 @@ dist-ssr
 .env.*
 !.env.example
 
-# Regenerable social preview source artifacts
-scripts/.cache
+# Vercel local metadata
+.vercel
 
 # Editor directories and files
 .vscode/*

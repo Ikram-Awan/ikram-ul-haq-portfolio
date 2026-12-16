@@ -8,12 +8,16 @@ The site is designed to help hiring managers quickly understand verified experie
 
 This project is an original design and implementation built from scratch. No source code, layout, copy, illustrations, avatars or assets were copied, forked or extracted from any reference portfolio.
 
-The visual identity pairs an editorial “delivery ledger” aesthetic with a dark navy product-constellation hero and warm off-white content sections:
+The visual identity pairs an editorial “delivery ledger” aesthetic with a dark navy product-constellation hero, a dark technical engineering band and warm off-white content sections:
 
-- **Hero visual:** an original abstract 3D model built from Three.js primitives (an icosahedral product/data core connected to five orbiting delivery nodes: Discovery, Requirements, Design, Engineering and Outcomes), with a hand-built SVG fallback.
-- **Typography:** self-hosted Fraunces (editorial display), Inter (UI and body) and IBM Plex Mono (labels, indices and metrics).
+- **Hero visual:** an original abstract 3D model built from Three.js primitives (an icosahedral product/data core connected to five orbiting delivery nodes: Discovery, Requirements, Design, Engineering and Outcomes). As the visitor begins scrolling, the separated orbits converge into a single aligned delivery plane; a hand-built SVG fallback renders while WebGL loads or if it is unavailable.
+- **Signature journey system:** a slim 7-stage progress pathway (*Discover → Define → Align → Build → Validate → Release → Learn*) below the navbar on tablet/desktop and a compact stepper with a jump menu on mobile. The *Learn* stage links to Writing & Analysis.
+- **Writing & Analysis:** curated essays from Substack and Medium with topic and platform filters, cross-post links and original typographic cards (no external images or layout shift).
+- **Working with Engineering:** an interactive five-stage explorer pairing collaboration explanations with original SVG/DOM artifacts (dependency map, behaviour specification, Given/When/Then scenarios, validation checklist and release-readiness loop).
+- **Technical case studies:** category filters and a four-tab structure (*Overview → Technical Approach → Artifacts → Outcomes*), including a six-stage sanitized Visa+ delivery flow and an applied-ML methodology explorer with an accessible SVG model-comparison chart and data-table alternative.
+- **Typography:** self-hosted Fraunces (editorial display), Inter (UI and body) and IBM Plex Mono (labels, indices, technical metadata and metrics).
 - **Iconography:** Lucide icons plus lightweight inline brand-mark SVGs for LinkedIn and GitHub.
-- **Motion:** restrained scroll reveals, accordion transitions and pointer parallax using Motion, all respecting `prefers-reduced-motion`.
+- **Motion:** restrained scroll reveals, state transitions and pointer parallax using Motion, all respecting `prefers-reduced-motion`.
 
 ## Technology Stack
 
@@ -74,14 +78,20 @@ scripts/
 src/
   assets/fonts/            Self-hosted WOFF2 files and OFL licences
   components/
+    artifacts/             Original SVG/DOM diagrams, flows, checklists and ML chart
     hero/                  Hero section, lazy 3D wrapper, SVG fallback, R3F scene
+    journey/               7-stage sticky journey bar (desktop pathway + mobile stepper)
     layout/                Sticky navbar (with mobile menu) and footer
-    sections/              Impact, About, Experience, CaseStudies, Skills, Education, Contact
+    sections/              Impact, About, WorkingWithEngineering, Experience,
+                           CaseStudies, Writing, Skills, Education,
+                           OutcomesAndRecap, Contact
     ui/                    Reveal animation, SectionHeading, ExternalLink, BrandIcons
   data/
-    portfolio.ts           Single source of truth for all portfolio content
+    portfolio.ts           Single source of truth for portfolio content
+    writing.ts             Curated publication profiles and verified articles
   hooks/
     useActiveSection.ts    IntersectionObserver-based navigation highlighting
+    useJourneyProgress.ts  Scroll-linked journey stage and progress tracking
     useWebGLSupport.ts     Cached WebGL capability detection
   App.tsx                  Page composition and skip link
   index.css                Font faces, design tokens, base styles, utilities
@@ -93,11 +103,43 @@ Almost all text, links, metrics, roles, case studies, skills and education entri
 
 - **Profile and links:** edit `profile` (email, LinkedIn, GitHub, location, specialisms).
 - **Navigation:** edit `navLinks` (keep `id` values aligned with section `id` attributes in `src/App.tsx` / `src/components/sections/`).
-- **Selected Impact:** edit `impactMetrics`.
+- **Journey stages:** edit `journeyStages` (keep `target` values aligned with section `id` attributes).
+- **Selected Impact:** edit `impactMetrics` (including employer/role attribution shown on selection).
+- **Working with Engineering:** edit `engineeringStages` and their structured artifact payloads.
 - **Experience:** edit `experience` (dates, titles, highlights and focus tags).
-- **Case studies:** edit `caseStudies`. Set `openId` initial state in `src/components/sections/CaseStudies.tsx` to change which item opens by default. Deep links such as `#case-bnpl-predictor` open the matching case study automatically.
+- **Case studies:** edit `caseStudies` (Overview, Technical Approach, Artifacts and Outcomes data). Deep links such as `#case-bnpl-predictor` open the matching case study automatically. Model-comparison figures come from the public BNPL dissertation repository README.
 - **Skills / Education / Certifications:** edit `skillGroups`, `education` and `professionalDevelopment`.
 - **SEO and social metadata:** update `<title>`, `<meta name="description">` and Open Graph tags in `index.html`. After deploying to a custom domain or Vercel URL, set absolute `og:url` and `og:image` URLs in `index.html` so all social crawlers resolve the preview image reliably.
+
+### Updating Writing & Analysis
+
+Articles and publication profiles live in **`src/data/writing.ts`** as a curated TypeScript collection. The site never scrapes feeds in the browser and never renders fabricated fallback articles.
+
+To add a newly published article:
+
+1. Open the article on Substack or Medium and copy its exact title, canonical URL and publication date.
+2. Add a new object to `writingArticles` in `src/data/writing.ts`:
+
+   ```ts
+   {
+     id: 'unique-url-safe-id',
+     title: 'Exact article title',
+     platform: 'Substack', // or 'Medium'
+     url: 'https://ikramawan.substack.com/p/your-article-slug',
+     publishedAt: '2026-12-16', // ISO YYYY-MM-DD for <time dateTime>
+     dateLabel: '16 Dec 2026',  // human-readable label
+     category: 'Technology & FinTech', // 'Technology & FinTech' | 'AI & Data' | 'Geopolitics'
+     summary: 'One or two factual sentences based on the actual article content.',
+     tags: ['Digital Payments', 'FinTech'],
+     // Optional when the same essay is cross-posted on the other platform:
+     // alsoOn: { platform: 'Medium', url: 'https://medium.com/@ikramulhaqse/...' },
+   }
+   ```
+
+3. Keep cross-posted essays as a single entry using `alsoOn` so the index never shows duplicates.
+4. If you change publication handles or profile URLs, update `publicationProfiles` in the same file.
+
+To refresh the curated list from the public feeds at authoring time, you can inspect `https://ikramawan.substack.com/feed` and `https://medium.com/feed/@ikramulhaqse`, verify each article manually, and add it using the steps above.
 
 ### Adding a CV Download Button (Optional)
 
@@ -146,7 +188,8 @@ npx -y sharp-cli -i scripts/og-image-source.svg -o public/og-image.png
 - Skip-to-content link for keyboard and screen-reader users.
 - Visible `:focus-visible` indicators with high-contrast teal outlines on both dark and light surfaces.
 - Colour contrast meeting WCAG 2.2 AA for text and interactive controls.
-- Keyboard-accessible sticky navigation, focus-trapped mobile menu (`Escape` closes and restores focus), and WAI-ARIA accordion pattern for case studies (`Enter`/`Space` toggles, `ArrowUp`/`ArrowDown`/`Home`/`End` move between headers).
+- Keyboard-accessible sticky navigation, focus-trapped mobile menu (`Escape` closes and restores focus), WAI-ARIA accordion patterns (`Enter`/`Space` toggles, `ArrowUp`/`ArrowDown`/`Home`/`End` move between headers), and WAI-ARIA tablists for the engineering explorer, case-study panels, Visa+ flow and ML pipeline (`ArrowLeft`/`ArrowRight` or `ArrowUp`/`ArrowDown`, `Home`/`End`, `Tab` into panel).
+- The SVG model-comparison chart includes an accessible text summary and a toggleable exact data table.
 - External links open in new tabs with `rel="noopener noreferrer"` and screen-reader-only “(opens in a new tab)” announcements.
 - **Reduced motion:** when `prefers-reduced-motion: reduce` is enabled:
   - Smooth scrolling and CSS keyframe animations are disabled.
