@@ -1,108 +1,114 @@
-import { aboutPrinciples } from '../../data/portfolio'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { ArrowUpRight } from 'lucide-react'
+import { useRef, useState } from 'react'
 import { Reveal } from '../ui/Reveal'
-import { SectionHeading } from '../ui/SectionHeading'
+import { ProfileDetails } from './ProfileDetails'
+
+const facets = [
+  {
+    id: 'build',
+    label: 'Build',
+    title: 'Product, without the ambiguity.',
+    copy: 'I connect business, engineering and operations from discovery to release—turning complex requirements into clear, buildable decisions.',
+  },
+  {
+    id: 'analyse',
+    label: 'Analyse',
+    title: 'Evidence before theatre.',
+    copy: 'My software-engineering foundation and MSc in Data Analytics help me question the data, understand the system and evaluate what actually works.',
+  },
+  {
+    id: 'interpret',
+    label: 'Interpret',
+    title: 'Look for the story beneath the system.',
+    copy: 'I write about technology, AI, fintech and geopolitics, following incentives and second-order effects to find who benefits from change.',
+  },
+] as const
 
 export function About() {
+  const [activeId, setActiveId] = useState<(typeof facets)[number]['id']>('build')
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
+  const reduceMotion = useReducedMotion()
+  const activeIndex = facets.findIndex((facet) => facet.id === activeId)
+  const active = facets[activeIndex]
+
+  const onKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+    let next: number | null = null
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % facets.length
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index - 1 + facets.length) % facets.length
+    if (event.key === 'Home') next = 0
+    if (event.key === 'End') next = facets.length - 1
+    if (next === null) return
+    event.preventDefault()
+    setActiveId(facets[next].id)
+    tabRefs.current[next]?.focus()
+  }
+
   return (
-    <section
-      id="about"
-      aria-labelledby="about-heading"
-      className="relative py-20 sm:py-24 lg:py-32"
-    >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <SectionHeading
-          index="01"
-          eyebrow="About"
-          id="about-heading"
-          title={
-            <>
-              Bridging business intent and{' '}
-              <em className="text-teal-700 italic">technical delivery.</em>
-            </>
-          }
-        />
+    <section id="about" aria-labelledby="about-heading" className="py-20 sm:py-24 lg:py-28">
+      <div className="mx-auto max-w-[90rem] px-5 sm:px-8 lg:px-12 xl:px-14 2xl:px-20">
+        <Reveal>
+          <p className="font-mono text-[10px] tracking-[0.18em] text-slate-600 uppercase">01 / About</p>
+          <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:gap-12">
+            <h2 id="about-heading" className="max-w-3xl font-display text-4xl leading-[0.98] font-bold tracking-[-0.055em] text-slate-900 sm:text-5xl lg:col-span-8 lg:text-6xl">
+              Curious about systems.<br />Interested in people.
+            </h2>
+            <p className="max-w-md self-end text-base leading-relaxed text-slate-600 lg:col-span-4">
+              I’m Ikram, a Brighton-based product person who writes, follows world affairs and enjoys finding the human story inside technical work.
+            </p>
+          </div>
+        </Reveal>
 
-        <div className="mt-12 grid grid-cols-1 gap-12 lg:mt-16 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <Reveal>
-              <p className="font-display text-2xl leading-snug font-normal text-slate-900">
-                I’m a Product Owner and Business Analyst who enjoys making complex products clear,
-                buildable and accountable to real outcomes.
-              </p>
-            </Reveal>
-            <Reveal delay={0.06}>
-              <div className="mt-6 space-y-5 text-base leading-relaxed text-slate-700">
-                <p>
-                  Across FinTech, payments and SaaS, I translate business and regulatory
-                  requirements into user stories, specifications and prioritised sprint
-                  deliverables. I coordinate product, engineering, UX, QA, operations and
-                  compliance stakeholders from discovery through release and post-launch support.
-                </p>
-                <p>
-                  My <strong className="font-semibold text-slate-900">MSc in Data Analytics</strong>{' '}
-                  supports analytical product thinking and applied AI/ML knowledge — helping me
-                  evaluate evidence, define meaningful metrics and work effectively with data. My{' '}
-                  <strong className="font-semibold text-slate-900">
-                    BS in Software Engineering
-                  </strong>{' '}
-                  provides the technical foundation to collaborate closely with engineers on APIs,
-                  system behaviour and implementation trade-offs.
-                </p>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.12}>
-              <dl className="mt-8 grid grid-cols-2 gap-4 border-t border-paper-300 pt-6">
-                <div>
-                  <dt className="font-mono text-[10px] tracking-[0.16em] text-slate-600 uppercase">
-                    Domain focus
-                  </dt>
-                  <dd className="mt-2 text-sm font-medium text-slate-900">
-                    FinTech · Payments · SaaS
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-mono text-[10px] tracking-[0.16em] text-slate-600 uppercase">
-                    Working style
-                  </dt>
-                  <dd className="mt-2 text-sm font-medium text-slate-900">
-                    Structured · Collaborative · Evidence-led
-                  </dd>
-                </div>
-              </dl>
-            </Reveal>
+        <div className="mt-14 grid border-y border-paper-300 lg:grid-cols-12">
+          <div role="tablist" aria-label="More about Ikram" className="flex overflow-x-auto border-b border-paper-300 lg:col-span-4 lg:flex-col lg:overflow-visible lg:border-r lg:border-b-0">
+            {facets.map((facet, index) => {
+              const selected = facet.id === activeId
+              return (
+                <button
+                  key={facet.id}
+                  ref={(element) => { tabRefs.current[index] = element }}
+                  type="button"
+                  role="tab"
+                  id={`about-tab-${facet.id}`}
+                  aria-selected={selected}
+                  aria-controls="about-facet-panel"
+                  tabIndex={selected ? 0 : -1}
+                  onClick={() => setActiveId(facet.id)}
+                  onKeyDown={(event) => onKeyDown(event, index)}
+                  className={`group relative flex min-h-16 min-w-36 flex-1 items-center gap-4 px-5 text-left transition-colors lg:min-h-24 lg:px-7 ${selected ? 'bg-ink-950 text-white' : 'text-slate-600 hover:bg-paper-100 hover:text-slate-900'}`}
+                >
+                  <span className={`font-mono text-[9px] tabular ${selected ? 'text-ink-400' : 'text-slate-600'}`}>0{index + 1}</span>
+                  <span className="font-display text-lg font-semibold tracking-tight">{facet.label}</span>
+                  <ArrowUpRight aria-hidden="true" className={`ml-auto hidden size-4 lg:block ${selected ? 'opacity-100' : 'opacity-0 group-hover:opacity-50'}`} />
+                </button>
+              )
+            })}
           </div>
 
-          <div className="lg:col-span-7">
-            <ol className="border-t border-paper-300">
-              {aboutPrinciples.map((principle, index) => (
-                <li key={principle.step} className="border-b border-paper-300">
-                  <Reveal delay={index * 0.07}>
-                    <div className="group grid grid-cols-[3.5rem_1fr] gap-4 py-7 sm:grid-cols-[5rem_1fr] sm:gap-6 sm:py-8">
-                      <div className="pt-1">
-                        <span className="font-mono text-xs text-teal-700 tabular">
-                          0{index + 1}
-                        </span>
-                        <span className="mt-2 block h-px w-6 bg-teal-700/40 transition-all group-hover:w-10" />
-                      </div>
-                      <div>
-                        <p className="font-mono text-[10px] font-medium tracking-[0.18em] text-teal-700 uppercase">
-                          {principle.step}
-                        </p>
-                        <h3 className="mt-2 font-display text-xl font-medium text-slate-900 sm:text-2xl">
-                          {principle.title}
-                        </h3>
-                        <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base">
-                          {principle.description}
-                        </p>
-                      </div>
-                    </div>
-                  </Reveal>
-                </li>
-              ))}
-            </ol>
+          <div
+            id="about-facet-panel"
+            role="tabpanel"
+            aria-labelledby={`about-tab-${active.id}`}
+            tabIndex={0}
+            className="flex min-h-64 items-center bg-paper-100 p-6 sm:p-9 lg:col-span-8 lg:p-12"
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={active.id}
+                initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+                transition={{ duration: reduceMotion ? 0.01 : 0.25 }}
+              >
+                <p className="font-mono text-[9px] tracking-[0.16em] text-slate-600 uppercase">A little more context</p>
+                <h3 className="mt-4 max-w-xl font-display text-2xl leading-tight font-semibold tracking-[-0.035em] text-slate-900 sm:text-3xl">{active.title}</h3>
+                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">{active.copy}</p>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
+
+        <ProfileDetails />
       </div>
     </section>
   )
